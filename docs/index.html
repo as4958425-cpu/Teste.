@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="auto">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#2F3E9E">
+  <meta name="description" content="Calculadora de estatística e probabilidade com interpretação por IA, aproximação Binomial pela Normal e gerador de questões.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Probabilidades">
+  <title>Probabilidades</title>
+  <link rel="icon" type="image/png" href="./icon.png">
+  <link rel="apple-touch-icon" href="./icon.png">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top App Bar -->
+    <header class="top-bar">
+      <button id="btn-open-settings" class="icon-btn" type="button" aria-label="Abrir configurações">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true">
+          <line x1="4" y1="6" x2="20" y2="6"></line>
+          <line x1="4" y1="12" x2="20" y2="12"></line>
+          <line x1="4" y1="18" x2="20" y2="18"></line>
+        </svg>
+      </button>
+
+      <div class="top-bar-brand">
+        <img src="./icon.png" alt="Logo Probabilidades" class="top-bar-logo" width="34" height="34">
+        <div class="top-bar-titles">
+          <h1 id="top-title" class="top-bar-title">Probabilidades</h1>
+          <p id="top-subtitle" class="top-bar-subtitle">Estatística e Probabilidade</p>
+        </div>
+      </div>
+
+      <button id="btn-open-help" class="icon-btn" type="button" aria-label="Abrir guia rápido dos modelos">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="9"></circle>
+          <path d="M9.2 9.2a2.8 2.8 0 0 1 5.4 1c0 1.9-2.6 2.2-2.6 3.8"></path>
+          <circle cx="12" cy="17.2" r="0.6" fill="currentColor"></circle>
+        </svg>
+      </button>
+    </header>
+
+    <div class="workspace">
+      <!-- Desktop / Tablet Navigation Rail -->
+      <nav id="nav-rail" class="nav-rail" aria-label="Navegação principal"></nav>
+
+      <!-- Main Viewport -->
+      <main class="main-scroll">
+        <div id="main-content" class="main-container"></div>
+      </main>
+    </div>
+
+    <!-- Mobile Bottom Navigation -->
+    <nav id="bottom-nav" class="bottom-nav" aria-label="Navegação inferior"></nav>
+  </div>
+
+  <!-- Settings Slide-Over Drawer -->
+  <div id="settings-overlay" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="settings-heading">
+    <aside class="drawer-panel">
+      <div class="row-between">
+        <div>
+          <h2 id="settings-heading" class="section-title">Configurações</h2>
+          <p id="settings-subheading" class="section-subtitle">Idioma, notação, decimais e IA</p>
+        </div>
+        <button id="btn-close-settings" class="icon-btn" type="button" aria-label="Fechar configurações">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div id="settings-body" class="stack"></div>
+    </aside>
+  </div>
+
+  <!-- Model Quick Guide Modal -->
+  <div id="help-overlay" class="overlay modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="help-heading">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <h2 id="help-heading" class="section-title">Guia dos modelos</h2>
+        <button id="btn-close-help-x" class="icon-btn" type="button" aria-label="Fechar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div id="help-body" class="modal-body"></div>
+      <div class="modal-footer">
+        <button id="btn-close-help" class="btn btn-primary btn-sm" type="button">Fechar</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="./js/app.mjs"></script>
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      });
+    }
+  </script>
+</body>
+</html>
